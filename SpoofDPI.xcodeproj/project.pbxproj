@@ -7,17 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0D47193F99EEC98E4BE9757A /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 406A87C21C82787E6E0FDD35 /* MainWindowView.swift */; };
 		29633016D6C8C9087979D79C /* PillTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B561630A1BD1C63E8D6DD37E /* PillTabBar.swift */; };
 		2ADA885B249C4B6D25784E3B /* SpoofDPIProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 594F1C66A990B0A0BEFC3C0B /* SpoofDPIProcess.swift */; };
+		336ABF8B9F51ACAEEC5EA8C2 /* MotionAndStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767625A7D53E1988298392C1 /* MotionAndStyle.swift */; };
 		343F8251D8AE1FC5693EA543 /* HelperMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A73F61CE16AF2FC621A6187 /* HelperMain.swift */; };
 		44D701FFDF0B3504F1F7ED7B /* SetupBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 802F353E610F4BA2BB8E0044 /* SetupBannerView.swift */; };
 		49B61DC1B367BBFD03D7A92C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2DCBC2467870A825B88220E5 /* Assets.xcassets */; };
+		537FD5444100645A4668007E /* NotchShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CFE5050ABF0D623FD14BB38 /* NotchShape.swift */; };
 		56DEE32CEC9D4846556ADFA9 /* Sparkle.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B5481B971ECE32F65A01DD54 /* Sparkle.xcframework */; };
 		61767E4831850EE047011930 /* Shell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A9BA1728F33557C502CD2F /* Shell.swift */; };
 		6F1531E15EA77266EA2F9EA5 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EF22F8D0DCB467569AF556 /* UpdateController.swift */; };
 		73BA739F47690D691CFBE708 /* SpoofDPIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8C812EF5B5D75CCB7699C07 /* SpoofDPIApp.swift */; };
 		8171CE57AB4C13512541892A /* SafariCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46AD2F59456D6799D06580F /* SafariCoordinator.swift */; };
 		893755D9D7EBCD273AEA7458 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB95AACD6E4F3FB60211F093 /* SettingsView.swift */; };
+		9392356F687DB6A463551DC0 /* NotchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767596F6E4317B24D67EAED9 /* NotchView.swift */; };
+		A116EBEB8DEFDD3AE51539A5 /* NotchWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A26652FFD690D9A9456EB1 /* NotchWindowController.swift */; };
 		A638279F286D2379593DE089 /* PACServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE6C9BD8FC3C8853EDE3B27A /* PACServer.swift */; };
 		ADF70FA9824C1DEED1531C93 /* Sparkle.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B5481B971ECE32F65A01DD54 /* Sparkle.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B0BF7E0FE10864ADCFEDD4D5 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68CB57B9DFF17195613DACD5 /* main.swift */; };
@@ -25,7 +30,11 @@
 		C1BBD37B68BA0B32B50D424B /* spoofdpi in Resources */ = {isa = PBXBuildFile; fileRef = F4D0D59F6C508AD784E556D3 /* spoofdpi */; };
 		C392A78A11F4F4ACB10094BC /* QuicBlockClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B2D251AE9929F90F11A5178 /* QuicBlockClient.swift */; };
 		C6C04D2F0B962E73B3F34C1C /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34951D0591AB6E201BF09FEC /* AppState.swift */; };
+		C6EB821C89566A32A0878A3C /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B08E04525B5C30F7F7CE309 /* MainWindowController.swift */; };
+		D2127BC98B0AB9FE7ED52BEB /* PresentationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5032E57828892AC5C7D348A /* PresentationManager.swift */; };
 		D45292D96B94540033DA7178 /* SystemProxyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A433C62920E30A86429C2D5 /* SystemProxyManager.swift */; };
+		DD75ED963F6A348A1BC27819 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFDAF87D8C5C2549DD7D1DF /* MenuBarController.swift */; };
+		DFC1C78F9EF95C4DA6ED15B3 /* ModeSwitcherBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE33FB9A97DD28C4760DD05D /* ModeSwitcherBar.swift */; };
 		E2CD22ED04A389C0D4789DF7 /* PopoverLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EAE9CDE82C66D820761396 /* PopoverLayout.swift */; };
 		FA972DBC63BDF6123DD452B6 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F5048B549A8DAF639938D9 /* SettingsStore.swift */; };
 		FCDDE9CFB0441E835D87ADFC /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31A437A22C35D5AC456031C7 /* MenuBarPopoverView.swift */; };
@@ -57,22 +66,30 @@
 
 /* Begin PBXFileReference section */
 		14FAE5240A7D734E6DA14393 /* ProxyHealth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxyHealth.swift; sourceTree = "<group>"; };
+		1CFDAF87D8C5C2549DD7D1DF /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
 		22EAE9CDE82C66D820761396 /* PopoverLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverLayout.swift; sourceTree = "<group>"; };
 		26C7EAA868D6379DC28113E5 /* SpoofDPIHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = SpoofDPIHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A73F61CE16AF2FC621A6187 /* HelperMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperMain.swift; sourceTree = "<group>"; };
 		2DCBC2467870A825B88220E5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		31A437A22C35D5AC456031C7 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
 		34951D0591AB6E201BF09FEC /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		406A87C21C82787E6E0FDD35 /* MainWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowView.swift; sourceTree = "<group>"; };
 		594F1C66A990B0A0BEFC3C0B /* SpoofDPIProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpoofDPIProcess.swift; sourceTree = "<group>"; };
 		5956FA36FBE72591A9ADB792 /* SpoofDPI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SpoofDPI.entitlements; sourceTree = "<group>"; };
 		5B2D251AE9929F90F11A5178 /* QuicBlockClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuicBlockClient.swift; sourceTree = "<group>"; };
+		5CFE5050ABF0D623FD14BB38 /* NotchShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchShape.swift; sourceTree = "<group>"; };
 		68CB57B9DFF17195613DACD5 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		767596F6E4317B24D67EAED9 /* NotchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchView.swift; sourceTree = "<group>"; };
+		767625A7D53E1988298392C1 /* MotionAndStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionAndStyle.swift; sourceTree = "<group>"; };
 		802F353E610F4BA2BB8E0044 /* SetupBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupBannerView.swift; sourceTree = "<group>"; };
 		9A433C62920E30A86429C2D5 /* SystemProxyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemProxyManager.swift; sourceTree = "<group>"; };
+		9B08E04525B5C30F7F7CE309 /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
 		A1F5048B549A8DAF639938D9 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		A2A26652FFD690D9A9456EB1 /* NotchWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchWindowController.swift; sourceTree = "<group>"; };
 		B5481B971ECE32F65A01DD54 /* Sparkle.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Sparkle.xcframework; path = Vendor/Sparkle/Sparkle.xcframework; sourceTree = "<group>"; };
 		B561630A1BD1C63E8D6DD37E /* PillTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillTabBar.swift; sourceTree = "<group>"; };
 		B8EF22F8D0DCB467569AF556 /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
+		C5032E57828892AC5C7D348A /* PresentationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationManager.swift; sourceTree = "<group>"; };
 		DDD289AA4CD574B50AC3B9EF /* SpoofDPI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpoofDPI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8C812EF5B5D75CCB7699C07 /* SpoofDPIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpoofDPIApp.swift; sourceTree = "<group>"; };
 		EB95AACD6E4F3FB60211F093 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -80,6 +97,7 @@
 		F46AD2F59456D6799D06580F /* SafariCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariCoordinator.swift; sourceTree = "<group>"; };
 		F4D0D59F6C508AD784E556D3 /* spoofdpi */ = {isa = PBXFileReference; path = spoofdpi; sourceTree = "<group>"; };
 		F5A9BA1728F33557C502CD2F /* Shell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shell.swift; sourceTree = "<group>"; };
+		FE33FB9A97DD28C4760DD05D /* ModeSwitcherBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeSwitcherBar.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,6 +112,25 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		026E0F5680B24D28AA2CE26F /* Notch */ = {
+			isa = PBXGroup;
+			children = (
+				5CFE5050ABF0D623FD14BB38 /* NotchShape.swift */,
+				767596F6E4317B24D67EAED9 /* NotchView.swift */,
+				A2A26652FFD690D9A9456EB1 /* NotchWindowController.swift */,
+			);
+			path = Notch;
+			sourceTree = "<group>";
+		};
+		186928E4A956D558F933ABF5 /* Window */ = {
+			isa = PBXGroup;
+			children = (
+				9B08E04525B5C30F7F7CE309 /* MainWindowController.swift */,
+				406A87C21C82787E6E0FDD35 /* MainWindowView.swift */,
+			);
+			path = Window;
+			sourceTree = "<group>";
+		};
 		314712325FE0AE05DC07D64C /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -101,6 +138,14 @@
 				26C7EAA868D6379DC28113E5 /* SpoofDPIHelper */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		3C5487B71E3791E3F8C1D819 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				1CFDAF87D8C5C2549DD7D1DF /* MenuBarController.swift */,
+			);
+			path = MenuBar;
 			sourceTree = "<group>";
 		};
 		843BF2B0F08742D51BCFDCE6 /* SpoofDPIHelper */ = {
@@ -115,7 +160,12 @@
 		88BFEB7162D21FC7B0E17A0C /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				3C5487B71E3791E3F8C1D819 /* MenuBar */,
+				026E0F5680B24D28AA2CE26F /* Notch */,
+				186928E4A956D558F933ABF5 /* Window */,
 				31A437A22C35D5AC456031C7 /* MenuBarPopoverView.swift */,
+				FE33FB9A97DD28C4760DD05D /* ModeSwitcherBar.swift */,
+				767625A7D53E1988298392C1 /* MotionAndStyle.swift */,
 				B561630A1BD1C63E8D6DD37E /* PillTabBar.swift */,
 				22EAE9CDE82C66D820761396 /* PopoverLayout.swift */,
 				EB95AACD6E4F3FB60211F093 /* SettingsView.swift */,
@@ -132,6 +182,7 @@
 				34951D0591AB6E201BF09FEC /* AppState.swift */,
 				2DCBC2467870A825B88220E5 /* Assets.xcassets */,
 				EE6C9BD8FC3C8853EDE3B27A /* PACServer.swift */,
+				C5032E57828892AC5C7D348A /* PresentationManager.swift */,
 				14FAE5240A7D734E6DA14393 /* ProxyHealth.swift */,
 				5B2D251AE9929F90F11A5178 /* QuicBlockClient.swift */,
 				F46AD2F59456D6799D06580F /* SafariCoordinator.swift */,
@@ -300,10 +351,19 @@
 			buildActionMask = 2147483647;
 			files = (
 				C6C04D2F0B962E73B3F34C1C /* AppState.swift in Sources */,
+				C6EB821C89566A32A0878A3C /* MainWindowController.swift in Sources */,
+				0D47193F99EEC98E4BE9757A /* MainWindowView.swift in Sources */,
+				DD75ED963F6A348A1BC27819 /* MenuBarController.swift in Sources */,
 				FCDDE9CFB0441E835D87ADFC /* MenuBarPopoverView.swift in Sources */,
+				DFC1C78F9EF95C4DA6ED15B3 /* ModeSwitcherBar.swift in Sources */,
+				336ABF8B9F51ACAEEC5EA8C2 /* MotionAndStyle.swift in Sources */,
+				537FD5444100645A4668007E /* NotchShape.swift in Sources */,
+				9392356F687DB6A463551DC0 /* NotchView.swift in Sources */,
+				A116EBEB8DEFDD3AE51539A5 /* NotchWindowController.swift in Sources */,
 				A638279F286D2379593DE089 /* PACServer.swift in Sources */,
 				29633016D6C8C9087979D79C /* PillTabBar.swift in Sources */,
 				E2CD22ED04A389C0D4789DF7 /* PopoverLayout.swift in Sources */,
+				D2127BC98B0AB9FE7ED52BEB /* PresentationManager.swift in Sources */,
 				B1A4C58066499B150AE5B8F6 /* ProxyHealth.swift in Sources */,
 				C392A78A11F4F4ACB10094BC /* QuicBlockClient.swift in Sources */,
 				8171CE57AB4C13512541892A /* SafariCoordinator.swift in Sources */,
@@ -405,7 +465,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -424,7 +484,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 2.0.1;
+				MARKETING_VERSION = 2.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -470,7 +530,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -483,7 +543,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 2.0.1;
+				MARKETING_VERSION = 2.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

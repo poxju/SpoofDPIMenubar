@@ -24,6 +24,8 @@ struct SessionDiagnostics: Equatable {
 
 @MainActor
 final class AppState: ObservableObject {
+    static let shared = AppState()
+
     @Published private(set) var isRunning = false
     @Published private(set) var isBusy = false
     @Published private(set) var statusText = "Not connected"
@@ -37,6 +39,25 @@ final class AppState: ObservableObject {
     private let pacServer = PACServer()
     private let safari = SafariCoordinator()
     private let quicBlock = QuicBlockClient()
+
+    private init() {
+        process.onUnexpectedExit = { [weak self] code, output in
+            guard let self, self.isRunning, !self.isBusy else { return }
+            Task { @MainActor in
+                await self.handleUnexpectedProcessExit(code: code, output: output)
+            }
+        }
+    }
+
+    private func handleUnexpectedProcessExit(code: Int32, output: String) async {
+        await teardownRouting()
+        isRunning = false
+        let detail = output.isEmpty ? "SpoofDPI exited unexpectedly (code \(code))." : output
+        lastError = detail
+        statusText = "Can't run SpoofDPI"
+        detailText = detail
+        diagnostics.phaseMessage = detail
+    }
 
     func toggle() {
         if isRunning {

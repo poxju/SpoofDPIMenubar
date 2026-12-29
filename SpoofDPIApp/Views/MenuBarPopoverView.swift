@@ -21,6 +21,10 @@ struct MenuBarPopoverView: View {
     @State private var mainTab: MainTab = .status
     @State private var layoutTick = 0
 
+    private var lightState: SpoofLightState {
+        SpoofLightState.from(appState: appState)
+    }
+
     var body: some View {
         let _ = layoutTick
         let width = PopoverLayout.width
@@ -39,15 +43,18 @@ struct MenuBarPopoverView: View {
 
             Divider().opacity(0.6)
 
-            Group {
+            ZStack(alignment: .top) {
                 switch mainTab {
                 case .status:
                     statusTab(contentHeight: contentHeight, padding: padding)
+                        .transition(.opacity.combined(with: .offset(y: 4)))
                 case .settings:
                     SettingsView()
                         .frame(maxWidth: .infinity, minHeight: contentHeight, maxHeight: contentHeight, alignment: .top)
+                        .transition(.opacity.combined(with: .offset(y: 4)))
                 }
             }
+            .animation(.spring(response: 0.28, dampingFraction: 0.84), value: mainTab)
             .frame(maxWidth: .infinity, minHeight: contentHeight, maxHeight: contentHeight, alignment: .top)
 
             Divider().opacity(0.6)
@@ -67,17 +74,33 @@ struct MenuBarPopoverView: View {
     }
 
     private var header: some View {
-        Text("SpoofDPI")
-            .font(.system(size: PopoverLayout.titleSize, weight: .bold))
-            .frame(maxWidth: .infinity)
-            .multilineTextAlignment(.center)
+        HStack(spacing: 8) {
+            Image("MenuBarIcon")
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 17, height: 17)
+                .foregroundStyle(lightState.coreColor)
+
+            Text("SpoofDPI")
+                .font(.system(size: PopoverLayout.titleSize, weight: .bold))
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private func statusTab(contentHeight: CGFloat, padding: CGFloat) -> some View {
-        VStack(spacing: contentHeight < 200 ? 12 : 16) {
+        VStack(spacing: contentHeight < 200 ? 10 : 14) {
             Spacer(minLength: 4)
 
-            bigToggle
+            TactilePowerButton(
+                state: lightState,
+                isRunning: appState.isRunning,
+                isBusy: appState.isBusy,
+                size: contentHeight < 200 ? 58 : 66,
+                darkSurface: false
+            ) {
+                appState.toggle()
+            }
 
             statusInfo
                 .frame(maxWidth: .infinity)
@@ -85,104 +108,79 @@ struct MenuBarPopoverView: View {
 
             if appState.diagnostics.needsSafariSetup {
                 SetupBannerView()
+                    .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
             }
 
             Spacer(minLength: 4)
         }
         .frame(maxWidth: .infinity, minHeight: contentHeight, maxHeight: contentHeight)
         .padding(.horizontal, padding)
-        .padding(.vertical, 12)
-    }
-
-    private var bigToggle: some View {
-        Toggle(isOn: Binding(
-            get: { appState.isRunning },
-            set: { newValue in
-                guard newValue != appState.isRunning, !appState.isBusy else { return }
-                appState.toggle()
-            }
-        )) {
-            EmptyView()
-        }
-        .labelsHidden()
-        .toggleStyle(.switch)
-        .controlSize(.large)
-        .scaleEffect(PopoverLayout.toggleScale)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, PopoverLayout.contentHeight < 200 ? 8 : 12)
-        .disabled(appState.isBusy)
-        .tint(appState.isRunning ? .green : .secondary)
+        .padding(.vertical, 10)
     }
 
     private var statusInfo: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                if appState.isBusy {
-                    ProgressView()
-                        .controlSize(.regular)
-                } else {
-                    Circle()
-                        .fill(statusColor)
-                        .frame(width: 12, height: 12)
-                }
+        VStack(spacing: 7) {
+            HStack(spacing: 8) {
+                Circle()
+                    .fill(lightState.coreColor)
+                    .frame(width: 9.5, height: 9.5)
+                    .shadow(color: lightState.glowColor.opacity(0.6), radius: 4)
 
                 Text(appState.statusText)
                     .font(PopoverLayout.statusTitleFont)
+                    .contentTransition(.opacity)
                     .animation(.easeInOut(duration: 0.2), value: appState.statusText)
             }
 
-            Text(appState.detailText)
+            Text(appState.diagnostics.phaseMessage ?? appState.detailText)
                 .font(PopoverLayout.statusDetailFont)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-                .textSelection(.enabled)
+                .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
-                .animation(.easeInOut(duration: 0.2), value: appState.detailText)
+                .contentTransition(.opacity)
+                .animation(.easeInOut(duration: 0.2), value: appState.diagnostics.phaseMessage ?? appState.detailText)
 
-            if hasSecondaryStatus {
-                VStack(spacing: 6) {
-                    if let phase = appState.diagnostics.phaseMessage {
-                        Text(phase)
-                            .font(PopoverLayout.statusSecondaryFont)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .transition(.opacity)
-                    }
+            EndpointBadge(darkSurface: false)
+                .padding(.top, 1)
 
-                    if let proxy = appState.diagnostics.proxyTest {
+            if hasSecondaryDiagnostics {
+                VStack(spacing: 3) {
+                    if let proxy = appState.diagnostics.proxyTest, !proxy.ok {
                         Text(proxy.message)
                             .font(PopoverLayout.statusSecondaryFont)
-                            .foregroundStyle(proxy.ok ? AnyShapeStyle(.secondary) : AnyShapeStyle(Color.red))
+                            .foregroundStyle(SpoofLightState.error.surfaceTextColor)
                             .multilineTextAlignment(.center)
                     }
 
                     if let safari = appState.diagnostics.safariUsingProxy {
                         Text(safari ? "Safari is using the proxy" : "Safari is not using the proxy")
                             .font(PopoverLayout.statusSecondaryFont)
-                            .foregroundStyle(safari ? AnyShapeStyle(.secondary) : AnyShapeStyle(Color.orange))
+                            .foregroundStyle(safari ? AnyShapeStyle(.secondary) : AnyShapeStyle(SpoofLightState.idle.surfaceTextColor))
                             .multilineTextAlignment(.center)
                     }
                 }
-                .padding(.top, 2)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
         .animation(.easeInOut(duration: 0.25), value: appState.diagnostics)
     }
 
-    private var hasSecondaryStatus: Bool {
-        appState.diagnostics.phaseMessage != nil
-            || appState.diagnostics.proxyTest != nil
+    private var hasSecondaryDiagnostics: Bool {
+        (appState.diagnostics.proxyTest?.ok == false)
             || appState.diagnostics.safariUsingProxy != nil
     }
 
     private var footer: some View {
-        HStack {
+        HStack(spacing: 8) {
             Text("v\(appVersion)")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
+
+            ModeSwitcherBar(darkSurface: false, showLabels: false)
+
             Spacer()
+
             Button("Quit", role: .destructive) {
                 appState.quitApp()
             }
@@ -190,16 +188,6 @@ struct MenuBarPopoverView: View {
             .controlSize(.small)
             .foregroundStyle(.secondary)
         }
-    }
-
-    private var statusColor: Color {
-        if appState.lastError != nil {
-            return .red
-        }
-        if appState.isBusy {
-            return .orange
-        }
-        return appState.isRunning ? .green : .secondary
     }
 
     private var appVersion: String {

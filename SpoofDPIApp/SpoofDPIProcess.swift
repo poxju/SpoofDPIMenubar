@@ -36,6 +36,8 @@ final class SpoofDPIProcess {
     private var process: Process?
     private var stderrPipe: Pipe?
     private var stderrBuffer = ""
+    private var isStoppingManually = false
+    var onUnexpectedExit: (@MainActor (Int32, String) -> Void)?
 
     var isRunning: Bool {
         process?.isRunning == true
@@ -72,8 +74,20 @@ final class SpoofDPIProcess {
             }
         }
 
-        process.terminationHandler = { _ in
+        isStoppingManually = false
+        process.terminationHandler = { [weak self] terminated in
             stderr.fileHandleForReading.readabilityHandler = nil
+            let status = terminated.terminationStatus
+            Task { @MainActor [weak self] in
+                guard let self, self.process === terminated else { return }
+                let wasManual = self.isStoppingManually
+                let output = self.stderrBuffer.trimmingCharacters(in: .whitespacesAndNewlines)
+                self.process = nil
+                self.stderrPipe = nil
+                if !wasManual {
+                    self.onUnexpectedExit?(status, output)
+                }
+            }
         }
 
         do {
@@ -106,6 +120,7 @@ final class SpoofDPIProcess {
     }
 
     func stop() {
+        isStoppingManually = true
         stderrPipe?.fileHandleForReading.readabilityHandler = nil
         if let running = process, running.isRunning {
             running.terminate()

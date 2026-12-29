@@ -1,5 +1,37 @@
 import Foundation
 
+enum AppUIMode: String, CaseIterable, Identifiable {
+    case window
+    case menuBar
+    case notch
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .window: return "Window"
+        case .menuBar: return "Menu Bar"
+        case .notch: return "Notch"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .window: return "macwindow"
+        case .menuBar: return "menubar.rectangle"
+        case .notch: return "macbook"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .window: return "Standard desktop app window with Dock icon"
+        case .menuBar: return "Compact dropdown anchored to the menu bar"
+        case .notch: return "Dynamic panel integrated with the MacBook notch"
+        }
+    }
+}
+
 enum UpdateFrequency: String, CaseIterable, Identifiable {
     case daily
     case weekly
@@ -31,6 +63,14 @@ enum UpdateFrequency: String, CaseIterable, Identifiable {
 final class SettingsStore: ObservableObject {
     static let shared = SettingsStore()
 
+    @Published var uiMode: AppUIMode {
+        didSet { defaults.set(uiMode.rawValue, forKey: Keys.uiMode) }
+    }
+
+    @Published var notchOpenOnHover: Bool {
+        didSet { defaults.set(notchOpenOnHover, forKey: Keys.notchOpenOnHover) }
+    }
+
     @Published var macSystemProxy: Bool {
         didSet { defaults.set(macSystemProxy, forKey: Keys.macSystemProxy) }
     }
@@ -54,6 +94,8 @@ final class SettingsStore: ObservableObject {
     private let defaults = UserDefaults.standard
 
     private enum Keys {
+        static let uiMode = "uiMode"
+        static let notchOpenOnHover = "notchOpenOnHover"
         static let macSystemProxy = "macSystemProxy"
         static let startAtLogin = "startAtLogin"
         static let showDockIcon = "showDockIcon"
@@ -63,12 +105,17 @@ final class SettingsStore: ObservableObject {
 
     private init() {
         defaults.register(defaults: [
+            Keys.uiMode: AppUIMode.notch.rawValue,
+            Keys.notchOpenOnHover: true,
             Keys.macSystemProxy: true,
             Keys.startAtLogin: false,
             Keys.showDockIcon: false,
             Keys.updateFrequency: UpdateFrequency.never.rawValue,
             Keys.quicBlockInstalled: false
         ])
+        let rawMode = defaults.string(forKey: Keys.uiMode) ?? AppUIMode.notch.rawValue
+        uiMode = AppUIMode(rawValue: rawMode) ?? .notch
+        notchOpenOnHover = defaults.bool(forKey: Keys.notchOpenOnHover)
         macSystemProxy = defaults.bool(forKey: Keys.macSystemProxy)
         startAtLogin = defaults.bool(forKey: Keys.startAtLogin)
         showDockIcon = defaults.bool(forKey: Keys.showDockIcon)

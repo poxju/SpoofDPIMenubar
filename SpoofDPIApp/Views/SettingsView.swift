@@ -32,24 +32,25 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 12) {
             UnderlineTabBar(selection: $tab, title: \.title)
 
-            Group {
-                switch tab {
-                case .connection:
-                    connectionTab
-                case .general:
-                    generalTab
-                case .updates:
-                    updatesTab
-                case .tools:
-                    toolsTab
+            ScrollView(.vertical, showsIndicators: false) {
+                Group {
+                    switch tab {
+                    case .connection:
+                        connectionTab
+                    case .general:
+                        generalTab
+                    case .updates:
+                        updatesTab
+                    case .tools:
+                        toolsTab
+                    }
                 }
+                .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
             }
-            .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
         }
         .padding(12)
         .onAppear {
             LoginItemManager.setEnabled(settings.startAtLogin)
-            DockIconManager.setVisible(settings.showDockIcon)
         }
     }
 
@@ -65,6 +66,20 @@ struct SettingsView: View {
 
     private var generalTab: some View {
         panel {
+            HStack(spacing: 8) {
+                Text("Interface")
+                    .font(.subheadline.weight(.medium))
+                Spacer(minLength: 6)
+                ModeSwitcherBar(darkSurface: false, showLabels: false)
+            }
+            .frame(minHeight: 28)
+
+            rowDivider
+
+            toggleRow("Open notch on hover", isOn: $settings.notchOpenOnHover)
+
+            rowDivider
+
             toggleRow("Start at login", isOn: $settings.startAtLogin)
                 .onChange(of: settings.startAtLogin) { _, enabled in
                     LoginItemManager.setEnabled(enabled)
@@ -73,9 +88,6 @@ struct SettingsView: View {
             rowDivider
 
             toggleRow("Show Dock icon", isOn: $settings.showDockIcon)
-                .onChange(of: settings.showDockIcon) { _, enabled in
-                    DockIconManager.setVisible(enabled)
-                }
         }
     }
 
